@@ -120,8 +120,8 @@ typesense-dashboard/
 
 ### Prerequisites
 
-- **Node.js** 26.13.0 for local development and Docker; Node Vercel selects Node 26 through `engines.node`
-- **pnpm** 12.15.0 (pinned in `packageManager`)
+- **Node.js** 26.13.1 for local development and Docker; Node Vercel selects Node 26 through `engines.node`
+- **pnpm** 12.23.0 (pinned in `packageManager`)
 - **Typesense Server** v27.1 or later (local or cloud)
 
 ### Installation
