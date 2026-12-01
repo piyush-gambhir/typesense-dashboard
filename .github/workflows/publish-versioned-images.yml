@@ -28,7 +28,7 @@ jobs:
         - image: typesense-dashboard
           dockerfile: Dockerfile.production
           context: .
-    uses: docker/github-builder/.github/workflows/build.yml@bb1eb9fb69408ac52395fb21f49c6b52d564529a
+    uses: docker/github-builder/.github/workflows/build.yml@484676bccc2a2e573625b1b506d935e1224ee334
     permissions:
       contents: read
       packages: write

@@ -48,25 +48,21 @@ function getConfigFromCookie(request: NextRequest): ConnectionConfig | null {
 
 async function canConnect(config: ConnectionConfig): Promise<boolean> {
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 2000);
     try {
         const url = `${config.protocol}://${config.host}:${config.port}/health`;
         const res = await fetch(url, {
             method: 'GET',
-            signal: controller.signal,
+            signal: AbortSignal.timeout(2000),
             cache: 'no-store',
             next: { revalidate: 0 },
         }).catch(() => null);
         return !!res && res.ok;
     } catch {
         return false;
-    } finally {
-        clearTimeout(timeout);
     }
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
 

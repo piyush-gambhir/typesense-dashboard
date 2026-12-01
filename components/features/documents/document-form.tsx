@@ -73,7 +73,7 @@ export default function DocumentForm({
     const [collectionSchema, setCollectionSchema] =
         useState<CollectionSchema | null>(null);
     const [formSchema, setFormSchema] = useState<z.ZodObject<
-        Record<string, z.ZodTypeAny>
+        Record<string, z.ZodType>
     > | null>(null);
 
     const form = useForm<Record<string, unknown>>({
@@ -84,12 +84,12 @@ export default function DocumentForm({
 
     const generateFormSchema = useCallback(
         (fields: CollectionField[]) => {
-            const dynamicSchema: Record<string, z.ZodTypeAny> = {};
+            const dynamicSchema: Record<string, z.ZodType> = {};
 
             fields.forEach((field: CollectionField) => {
                 if (mode === 'create' && field.name === 'id') return;
 
-                let fieldSchema: z.ZodTypeAny;
+                let fieldSchema: z.ZodType;
 
                 switch (field.type) {
                     case 'string':
