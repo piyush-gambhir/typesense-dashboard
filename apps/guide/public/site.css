@@ -53,21 +53,7 @@ header {
         linear-gradient(125deg, var(--tone), #fffaf5);
     padding: 22px 0 0;
 }
-header:after,
-.showcase:before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(#201c26 1px, transparent 1.2px) 0 0 / 5px 5px;
-    mask-image: linear-gradient(
-        125deg,
-        #0004,
-        transparent 40%,
-        transparent 64%,
-        #0003
-    );
-}
+
 .wrap {
     width: min(1140px, 91%);
     margin: auto;
@@ -404,12 +390,7 @@ nav a:last-child .mark {
     isolation: isolate;
     min-width: 0;
 }
-.showcase:before {
-    inset: -14% -10%;
-    background: radial-gradient(#171717 1.4px, transparent 1.6px) 0 0/5px 5px;
-    mask-image: radial-gradient(ellipse closest-side, #000 60%, transparent);
-    transform: rotate(-19deg);
-}
+
 .surface {
     position: relative;
     background: #1b1c21;
@@ -837,5 +818,262 @@ nav a:hover {
     nav.expanded a:not(:first-child, :last-child),
     .example:not([hidden]) {
         animation: up 0.27s ease-out;
+    }
+}
+
+/* A printed dot field behind the product illustration. */
+.print-scene {
+    position: relative;
+    display: block;
+    margin-top: clamp(32px, 3.4vw, 66px);
+    height: clamp(230px, 29vw, 565px);
+    isolation: isolate;
+    background: var(--paper-hero);
+    color: #fff9f2;
+    overflow: hidden;
+}
+.print-scene:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.print-scene:after {
+    background: url('./illustration.webp') center bottom/auto 100% no-repeat;
+    transform-origin: center 70%;
+}
+.print-scene > span {
+    position: absolute;
+    top: 13%;
+    left: 76%;
+    background: #1c191f;
+    color: #fff8ee;
+    font:
+        500 clamp(13px, 1.16vw, 20px)/1.28 Sans,
+        sans-serif;
+    text-align: left;
+    padding: 12px 18px;
+    border-radius: 9px;
+    z-index: 2;
+    letter-spacing: -0.02em;
+}
+.print-scene strong {
+    display: block;
+    color: #efff68;
+    font-weight: 600;
+}
+.print-scene > span:before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -2em;
+    transform: translate(-50%, -50%);
+    background: #efff53;
+    width: 1.2em;
+    height: 1.2em;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.65em var(--paper-hero);
+}
+@media (max-width: 800px) {
+    .print-scene {
+        height: clamp(193px, 55vw, 340px);
+        margin-top: 60px;
+        overflow: visible;
+    }
+    .print-scene > span {
+        top: -38px;
+        left: auto;
+        right: 5%;
+        font-size: 12px;
+        padding: 7px 11px;
+    }
+    .print-scene > span:before {
+        left: -1.35em;
+        width: 0.85em;
+        height: 0.85em;
+        box-shadow: 0 0 0 0.36em var(--paper-hero);
+    }
+    .print-scene:after {
+        background-size: auto 100%;
+        background-position: center bottom;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .print-scene:after,
+    .print-scene > span {
+        transition: transform 0.5s cubic-bezier(0.2, 0.85, 0.24, 1);
+    }
+    .print-scene:is(:hover, :focus-visible):after {
+        transform: scale(1.018);
+    }
+    .print-scene:is(:hover, :focus-visible) > span {
+        transform: translateY(-4px);
+    }
+    .print-scene > span:before {
+        animation: beacon 2.6s ease-in-out infinite;
+    }
+    @keyframes beacon {
+        50% {
+            transform: translate(-50%, -50%) scale(0.76);
+        }
+    }
+}
+
+:root {
+    --ink: #1c191f;
+    --paper: #fff8f0;
+}
+body {
+    --paper-hero: var(--tone);
+    background: var(--paper);
+}
+header {
+    background: var(--paper-hero);
+    padding-top: 26px;
+}
+header:after {
+    display: none;
+}
+header nav {
+    border-radius: 10px;
+    background: var(--ink);
+    max-width: 790px;
+}
+header nav a:last-child {
+    background: var(--tone);
+    color: var(--ink);
+    border-radius: 6px;
+}
+header nav a:last-child .mark {
+    filter: none;
+}
+.pitch {
+    display: block;
+    padding: clamp(48px, 5.3vw, 96px) 0 0;
+    text-align: center;
+}
+.pitch h1 {
+    font-size: clamp(55px, 6.4vw, 112px);
+    font-weight: 450;
+    letter-spacing: -0.064em;
+    line-height: 1.03;
+    margin: 0 auto 15px;
+    max-width: 26ch;
+    text-wrap: balance;
+}
+.pitch p {
+    max-width: 51ch;
+    margin: auto;
+    line-height: 1.45;
+}
+.pitch .actions {
+    justify-content: center;
+    margin-top: 26px;
+    flex-wrap: wrap;
+}
+.pitch .action {
+    border-radius: 7px;
+    background: #1c191f;
+}
+.print-scene {
+    width: 100%;
+    translate: none;
+    scale: 1;
+}
+.partners {
+    background: var(--ink);
+    color: #fff8ef;
+    padding: 32px 5%;
+    gap: clamp(18px, 3.5vw, 52px);
+}
+.partners .mark {
+    background: #fff8ef;
+    padding: 4px;
+    border-radius: 7px;
+    width: 30px;
+    height: 30px;
+}
+.partners span {
+    font-size: clamp(16px, 1.5vw, 22px);
+}
+#preview {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr;
+    align-items: center;
+    gap: 7%;
+    padding: clamp(60px, 7.5vw, 130px) 0 10px;
+    isolation: isolate;
+}
+.story {
+    display: block;
+    padding: 0;
+}
+.story small {
+    margin-bottom: 24px;
+}
+.story h2,
+main section h2 {
+    font:
+        450 clamp(38px, 4.35vw, 70px)/1.03 Newsreader,
+        Georgia,
+        serif;
+    letter-spacing: -0.055em;
+}
+.story p {
+    margin-top: 18px;
+}
+
+.showcase {
+    width: 100%;
+}
+.choices button,
+.copy,
+.example code,
+.notes details {
+    border-radius: 9px;
+}
+.example,
+.install {
+    border-radius: 15px;
+}
+.choices button {
+    background: #ede6e0;
+}
+.choices [aria-pressed='true'] {
+    background: var(--ink);
+}
+@media (max-width: 850px) {
+    #preview {
+        grid-template-columns: 100%;
+        gap: 30px;
+        padding: 52px 0 0;
+    }
+    .story {
+        max-width: 520px;
+        margin: auto;
+        text-align: center;
+    }
+    .story small {
+        justify-content: center;
+        margin-bottom: 16px;
+    }
+    header {
+        padding-top: 15px;
+    }
+    .pitch h1 {
+        font-size: clamp(40px, 10.5vw, 74px);
+        max-width: 19ch;
+    }
+    .pitch .action {
+        padding: 14px 15px;
+    }
+    .partners {
+        padding: 24px 4%;
+    }
+    .pitch .actions {
+        gap: 12px 18px;
+    }
+    .showcase {
+        margin-top: 0;
     }
 }
