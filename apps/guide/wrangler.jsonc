@@ -1,0 +1,19 @@
+{
+    "name": "typesense-dashboard-guide",
+    "compatibility_date": "2026-07-20",
+    "workers_dev": false,
+    "assets": {
+        "directory": ".output/cloudflare",
+        "html_handling": "force-trailing-slash",
+    },
+    "routes": [
+        {
+            "pattern": "projects.piyushgambhir.com/typesense-dashboard",
+            "zone_name": "piyushgambhir.com",
+        },
+        {
+            "pattern": "projects.piyushgambhir.com/typesense-dashboard/*",
+            "zone_name": "piyushgambhir.com",
+        },
+    ],
+}
