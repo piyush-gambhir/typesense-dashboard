@@ -14,7 +14,10 @@
         "typecheck": "next typegen && node node_modules/@typescript/native/bin/tsc --noEmit",
         "typecheck:compat": "node node_modules/typescript/bin/tsc --noEmit",
         "bundle:analyze": "next analyze --output",
-        "bundle:export": "next analyze export"
+        "bundle:export": "next analyze export",
+        "guide:dev": "npm --prefix apps/guide run dev",
+        "guide:build": "node apps/guide/build.mjs",
+        "guide:check": "node --check apps/guide/public/site.js && node apps/guide/build.mjs"
     },
     "dependencies": {
         "@hookform/resolvers": "^7.0.21",

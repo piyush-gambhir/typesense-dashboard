@@ -1,0 +1,9 @@
+{
+    "name": "@typesense-dashboard/guide",
+    "private": true,
+    "scripts": {
+        "build": "node build.mjs",
+        "check": "node --check public/site.js && node build.mjs",
+        "dev": "python3 -m http.server 3030 --bind 127.0.0.1 --directory public"
+    }
+}

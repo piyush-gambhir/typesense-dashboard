@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Typesense Dashboard | Explore a search cluster</title>
+        <meta
+            name="description"
+            content="Connect your own Typesense instance to a dashboard for collections, documents, search configuration and cluster operations."
+        />
+        <link rel="stylesheet" href="site.css" />
+        <script defer src="site.js"></script>
+    </head>
+    <body id="top" style="--tone: #a9ddee">
+        <header>
+            <div class="wrap">
+                <nav aria-label="Main">
+                    <a href="#top" class="brand"
+                        ><svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <ellipse cx="12" cy="5" rx="9" ry="3" />
+                            <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                            <path d="M3 12a9 3 0 0 0 18 0" /></svg
+                        >Typesense Dashboard</a
+                    >
+                    <a href="#examples">Examples</a><a href="#setup">Setup</a>
+                    <a
+                        href="https://github.com/piyush-gambhir/typesense-dashboard#readme"
+                        >Docs</a
+                    ><a
+                        href="https://github.com/piyush-gambhir/typesense-dashboard"
+                        >GitHub
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M7 7h10v10" />
+                            <path d="M7 17 17 7" /></svg
+                    ></a>
+                </nav>
+                <div class="pitch">
+                    <div>
+                        <small
+                            ><svg
+                                aria-hidden="true"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="m18 16 4-4-4-4" />
+                                <path d="m6 8-4 4 4 4" />
+                                <path d="m14.5 4-5 16" />
+                            </svg>
+                            Developer guide</small
+                        >
+                        <h1>Explore a search cluster</h1>
+                        <p>
+                            Connect your own Typesense instance to a dashboard
+                            for collections, documents, search configuration and
+                            cluster operations.
+                        </p>
+                        <div class="actions">
+                            <a class="action" href="#setup"
+                                >Get started
+                                <svg
+                                    aria-hidden="true"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <path d="M5 12h14" />
+                                    <path d="m12 5 7 7-7 7" /></svg
+                            ></a>
+                            <a
+                                href="https://github.com/piyush-gambhir/typesense-dashboard#readme"
+                                >Read docs
+                                <svg
+                                    aria-hidden="true"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <path d="M7 7h10v10" />
+                                    <path d="M7 17 17 7" /></svg
+                            ></a>
+                        </div>
+                    </div>
+                    <div class="art">
+                        <div class="tile">
+                            <svg
+                                aria-hidden="true"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                                <path d="M3 12a9 3 0 0 0 18 0" />
+                            </svg>
+                        </div>
+                        <div class="badge">
+                            <svg
+                                aria-hidden="true"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M20 6 9 17l-5-5" /></svg
+                            >/setup
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="wrap">
+            <section id="examples">
+                <div>
+                    <h2>How it works</h2>
+                    <div class="choices" role="group" aria-label="Examples">
+                        <button aria-controls="panel-0" aria-pressed="true">
+                            Connect</button
+                        ><button aria-controls="panel-1" aria-pressed="false">
+                            Explore</button
+                        ><button aria-controls="panel-2" aria-pressed="false">
+                            Test
+                        </button>
+                    </div>
+                </div>
+                <div aria-live="polite" style="min-width: 0">
+                    <div class="example" id="panel-0">
+                        <pre><code>/setup</code></pre>
+                        <p>
+                            Enter the host, port, protocol and API key for your
+                            development server.
+                        </p>
+                    </div>
+                    <div class="example" id="panel-1" hidden>
+                        <pre><code>Collections</code></pre>
+                        <p>
+                            Inspect a collection schema and see how its
+                            documents are indexed.
+                        </p>
+                    </div>
+                    <div class="example" id="panel-2" hidden>
+                        <pre><code>pnpm test</code></pre>
+                        <p>
+                            Run the dashboard test suite before shipping UI
+                            changes.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <section id="setup">
+                <div>
+                    <h2>Get started</h2>
+                    <p>
+                        Run in a clone with a local Typesense instance. Open the
+                        setup wizard to connect. Use a development cluster for
+                        your first changes.
+                    </p>
+                </div>
+                <div class="install">
+                    <pre><code>pnpm install --frozen-lockfile
+pnpm dev</code></pre>
+                    <button class="copy">
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <rect
+                                width="14"
+                                height="14"
+                                x="8"
+                                y="8"
+                                rx="2"
+                                ry="2"
+                            />
+                            <path
+                                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                            /></svg
+                        ><span aria-live="polite">Copy</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <div class="wrap">
+                <a href="#top" class="brand"
+                    ><svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <ellipse cx="12" cy="5" rx="9" ry="3" />
+                        <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                        <path d="M3 12a9 3 0 0 0 18 0" /></svg
+                    >Typesense Dashboard</a
+                ><a
+                    href="https://github.com/piyush-gambhir/typesense-dashboard#readme"
+                    >Documentation</a
+                ><a
+                    href="https://github.com/piyush-gambhir/typesense-dashboard/issues"
+                    >Issues
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" /></svg
+                ></a>
+            </div>
+        </footer>
+    </body>
+</html>
