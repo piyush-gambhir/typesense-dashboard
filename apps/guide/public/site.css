@@ -719,3 +719,123 @@ main section {
 .notes summary::-webkit-details-marker {
     display: none;
 }
+
+.menu-toggle {
+    display: none;
+}
+nav a:hover {
+    background: #ffffff14;
+}
+.notes summary:focus-visible,
+.entries summary:focus-visible {
+    outline: 3px solid #3874f8;
+    outline-offset: -4px;
+    border-radius: 12px;
+}
+.choices button,
+.switch button,
+.copy {
+    min-height: 44px;
+}
+.choices button:not([aria-pressed='true']):hover {
+    background: #dfe2e8;
+}
+.example,
+.install {
+    box-shadow: 0 12px 32px -18px #1a20252b;
+}
+.example pre,
+.install pre {
+    margin: 0;
+}
+.install code {
+    color: #eff2f8;
+}
+.install .copy {
+    min-width: 104px;
+}
+@media (max-width: 720px) {
+    header nav {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 4px;
+        padding: 6px 8px 6px 14px;
+    }
+    nav .brand {
+        min-width: 0;
+        justify-content: start;
+        overflow-wrap: anywhere;
+        line-height: 1.1;
+        font-size: clamp(13px, 3.65vw, 16px);
+    }
+    nav .brand :is(img, svg) {
+        flex: none;
+        width: 20px;
+    }
+    nav a:last-child {
+        grid-row: 1;
+        grid-column: 2;
+        padding-inline: 8px;
+        font-size: 13px;
+    }
+    nav a:last-child .mark {
+        width: 17px;
+        height: 17px;
+    }
+    .menu-toggle {
+        display: flex;
+        grid-row: 1;
+        grid-column: 3;
+        width: 44px;
+        height: 44px;
+        color: white;
+        background: transparent;
+        border-radius: 12px;
+    }
+    .menu-toggle[aria-expanded='true'] {
+        background: #ffffff18;
+    }
+    .menu-toggle path {
+        transform-origin: 50% 50%;
+    }
+    .expanded .menu-toggle path:first-child {
+        transform: rotate(45deg) translateY(4px);
+    }
+    .expanded .menu-toggle path:last-child {
+        transform: rotate(-45deg) translateY(-4px);
+    }
+    nav a:not(:first-child, :last-child) {
+        display: none;
+    }
+    nav.expanded a:not(:first-child, :last-child) {
+        display: flex;
+        grid-column: 1/-1;
+        justify-content: flex-start;
+        font-size: 16px;
+        padding-inline: 8px;
+        min-height: 46px;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+    nav a,
+    .menu-toggle path,
+    .choices button,
+    .copy {
+        transition:
+            transform 0.2s,
+            background 0.2s,
+            color 0.2s;
+    }
+    .choices button:active,
+    .copy:active,
+    .switch button:active {
+        transform: scale(0.97);
+    }
+    nav.expanded a:not(:first-child, :last-child),
+    .example:not([hidden]) {
+        animation: up 0.27s ease-out;
+    }
+}

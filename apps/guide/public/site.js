@@ -45,3 +45,54 @@ options.forEach((option, index) =>
         });
     }),
 );
+
+// Keep the same links and focus order at every breakpoint.
+const navigation = document.querySelector('header nav');
+const menu = document.createElement('button');
+menu.className = 'menu-toggle';
+menu.type = 'button';
+menu.setAttribute('aria-label', 'Navigation menu');
+menu.setAttribute('aria-expanded', 'false');
+menu.innerHTML =
+    '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16"/><path d="M4 16h16"/></svg>';
+navigation.querySelector('.brand').after(menu);
+function expandMenu(open) {
+    navigation.classList.toggle('expanded', open);
+    menu.setAttribute('aria-expanded', String(open));
+}
+menu.addEventListener('click', () =>
+    expandMenu(!navigation.classList.contains('expanded')),
+);
+document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target)) expandMenu(false);
+});
+navigation.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navigation.classList.contains('expanded')) {
+        expandMenu(false);
+        menu.focus();
+    }
+});
+navigation.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !navigation.contains(event.relatedTarget))
+        expandMenu(false);
+});
+window
+    .matchMedia('(max-width: 720px)')
+    .addEventListener('change', () => expandMenu(false));
+for (const group of document.querySelectorAll('.choices, .switch')) {
+    const buttons = [...group.querySelectorAll('button')];
+    group.addEventListener('keydown', (event) => {
+        const i = buttons.indexOf(event.target);
+        if (i < 0) return;
+        const next = {
+            Home: 0,
+            End: buttons.length - 1,
+            ArrowRight: (i + 1) % buttons.length,
+            ArrowLeft: (i + buttons.length - 1) % buttons.length,
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        buttons[next].focus();
+        buttons[next].click();
+    });
+}
